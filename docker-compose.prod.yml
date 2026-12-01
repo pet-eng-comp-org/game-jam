@@ -57,9 +57,9 @@ services:
           - game-jam-database
 
   back-end:
-    # ghcr.io/pet-eng-comp-org/game-jam/back-end:sha-70b79ec230a3ca140360a38322df727d41180405
+    # ghcr.io/pet-eng-comp-org/game-jam/back-end:sha-21a1725a676ef8bc1c8d0aa1a58371f3887be331
     # Inclui o limite de taxa no login e na inscricao (PR #46).
-    image: ghcr.io/pet-eng-comp-org/game-jam/back-end@sha256:a8b6bd34da654750e9136b0e95bd660f96737cbf39a391bddbc6932bdc00791c
+    image: ghcr.io/pet-eng-comp-org/game-jam/back-end@sha256:082627628bb1b36e5bc43a5bc73909631876d9a31a7cfdb7381545964a0e2f2f
     container_name: game-jam_back-end
     restart: unless-stopped
     logging: *logging
