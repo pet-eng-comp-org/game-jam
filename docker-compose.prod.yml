@@ -132,7 +132,7 @@ services:
     # 1.30 e a serie estavel do nginx; a 1.29 parou de receber correcao em
     # abril de 2026. Tag e digest: a tag diz a versao (e e o que o Dependabot
     # compara), o digest fixa a imagem.
-    image: nginx:1.30.6-alpine@sha256:970364228b1e4f932abc22d321932816782cca8a20b85a77552a7cfe9acfb3b5
+    image: nginx:1.30.8-alpine@sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3
     container_name: game-jam_archive
     restart: unless-stopped
     logging: *logging
