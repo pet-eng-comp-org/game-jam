@@ -99,8 +99,8 @@ services:
   # front, entao aqui nao ha env de execucao nem rede interna: o navegador chama
   # a API pelo dominio publico.
   front-end:
-    # ghcr.io/pet-eng-comp-org/game-jam/front-end:latest (sha-d58b0815d9d4b089f29231e31278da784d809699)
-    image: ghcr.io/pet-eng-comp-org/game-jam/front-end@sha256:af318d0deb404bd1c0baa578797c8a773d53429d36188d76d3dc85be29cee41d
+    # ghcr.io/pet-eng-comp-org/game-jam/front-end:latest (sha-c955893179bef6c6517b0d78d58167c2f079543e)
+    image: ghcr.io/pet-eng-comp-org/game-jam/front-end@sha256:ac60b509cba00f4a954be40f4a184b28e89a6a1ca7c1aa3edaf85b45adaf5df5
     container_name: game-jam_front-end
     environment:
       # Lida em execucao (a NEXT_PUBLIC_API_URL e assada no build): e por onde o
