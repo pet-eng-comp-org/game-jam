@@ -29,9 +29,22 @@ export function diaEHora(iso: string, comSemana = false) {
   return `${dia(iso, comSemana)}, às\u00a0${hora(iso)}`;
 }
 
+// Relogio usado para decidir se o evento comecou, esta em dia de workshop ou
+// terminou. Em producao vale o relogio real; nos testes de ponta a ponta
+// (front-end/e2e) NEXT_PUBLIC_DATA_TESTE fixa uma data antes do evento para
+// os testes nao dependerem do calendario real.
+export function agora(): number {
+  const fixa = process.env.NEXT_PUBLIC_DATA_TESTE;
+  if (fixa) {
+    const ms = Date.parse(fixa);
+    if (!Number.isNaN(ms)) return ms;
+  }
+  return Date.now();
+}
+
 // Se o momento ja passou (no relogio do servidor, na hora de gerar a pagina).
-export const jaPassou = (iso: string) => Date.now() >= new Date(iso).getTime();
+export const jaPassou = (iso: string) => agora() >= new Date(iso).getTime();
 
 // Se agora e o mesmo dia do calendario de Vitoria que o momento dado.
 export const ehHoje = (iso: string) =>
-  new Date().toLocaleDateString("en-CA", { timeZone: fuso }) === new Date(iso).toLocaleDateString("en-CA", { timeZone: fuso });
+  new Date(agora()).toLocaleDateString("en-CA", { timeZone: fuso }) === new Date(iso).toLocaleDateString("en-CA", { timeZone: fuso });

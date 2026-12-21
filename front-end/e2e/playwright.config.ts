@@ -1,5 +1,10 @@
 import { defineConfig, devices } from "@playwright/test";
+import { INICIO } from "../src/lib/edicao.ts";
 import { API_URL, FRONT_PORTA, FRONT_URL } from "./ambiente.mjs";
+
+// Dez dias antes da edicao comecar: assim os testes de inscricao, agenda e
+// contagem nao quebram depois que o evento passa nem quando a data muda.
+const DATA_DE_TESTE = new Date(Date.parse(INICIO) - 10 * 86_400_000).toISOString();
 
 export default defineConfig({
   testDir: "./testes",
@@ -37,9 +42,15 @@ export default defineConfig({
       url: `${FRONT_URL}/`,
       timeout: 600_000,
       reuseExistingServer: false,
-      // NEXT_PUBLIC_API_URL e assada no build: o front de teste aponta para a
-      // API de teste.
-      env: { NEXT_PUBLIC_API_URL: API_URL, PORT: String(FRONT_PORTA), HOSTNAME: "127.0.0.1" },
+      // NEXT_PUBLIC_API_URL e NEXT_PUBLIC_DATA_TESTE sao assadas no build: o
+      // front de teste aponta para a API de teste e roda com o relogio fixo
+      // antes do evento.
+      env: {
+        NEXT_PUBLIC_API_URL: API_URL,
+        NEXT_PUBLIC_DATA_TESTE: DATA_DE_TESTE,
+        PORT: String(FRONT_PORTA),
+        HOSTNAME: "127.0.0.1",
+      },
     },
   ],
 });

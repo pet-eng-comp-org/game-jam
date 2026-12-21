@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
+import { agora as relogioAtual } from "@/lib/datas"
 
 // Contagem regressiva ate o inicio do evento, na abertura do Inicio: um
 // placar de fliperama em digitos de pixel. A conta roda no navegador: a
@@ -42,7 +43,7 @@ function NumeroPixel({ valor }: { valor: string }) {
 function useAgora() {
   const [agora, setAgora] = useState<number | null>(null)
   useEffect(() => {
-    const atualiza = () => setAgora(Date.now())
+    const atualiza = () => setAgora(relogioAtual())
     const primeiro = setTimeout(atualiza, 0)
     const t = setInterval(atualiza, 1000)
     return () => {

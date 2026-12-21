@@ -1,7 +1,8 @@
 // O Game Jam Season 4 por extenso (src/lib/edicao.ts).
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DIAS, EMAIL_DE_INSCRICAO, horario, linguagensPorExtenso, NOME, periodo, quando, salasPorDia } from "../src/lib/edicao.ts";
+import { DIAS, diaDeWorkshop, EMAIL_DE_INSCRICAO, FIM, horario, INICIO, linguagensPorExtenso, NOME, periodo, quando, salasPorDia } from "../src/lib/edicao.ts";
+import { ehHoje, jaPassou } from "../src/lib/datas.ts";
 
 test("os dias saem como se fala, no fuso de Vitoria", () => {
   assert.equal(NOME, "Game Jam Season 4");
@@ -38,4 +39,33 @@ test("o botao da barra leva ao BOCA so nos dias de workshop, no dia de Vitoria",
   // 22h do Dia 3 em Vitoria ja e dia 4 em UTC: vale o calendario de Vitoria.
   assert.equal(em("2026-12-04T01:00:00Z"), true);
   assert.equal(em("2026-12-04T00:00:00-03:00"), false);
+});
+
+test("NEXT_PUBLIC_DATA_TESTE fixa o relogio para os testes nao dependerem da data real", (t) => {
+  const anterior = process.env.NEXT_PUBLIC_DATA_TESTE;
+  try {
+    process.env.NEXT_PUBLIC_DATA_TESTE = "2026-11-21T14:00:00-03:00";
+    assert.equal(jaPassou(INICIO), false);
+    assert.equal(jaPassou(FIM), false);
+    assert.equal(diaDeWorkshop(), false);
+
+    process.env.NEXT_PUBLIC_DATA_TESTE = "2026-12-02T10:00:00-03:00";
+    assert.equal(jaPassou(INICIO), true);
+    assert.equal(jaPassou(FIM), false);
+    assert.equal(ehHoje(DIAS[1].inicio), true);
+    assert.equal(diaDeWorkshop(), true);
+
+    process.env.NEXT_PUBLIC_DATA_TESTE = "2026-12-10T10:00:00-03:00";
+    assert.equal(jaPassou(FIM), true);
+    assert.equal(diaDeWorkshop(), false);
+
+    // Valor invalido cai no relogio normal.
+    process.env.NEXT_PUBLIC_DATA_TESTE = "data-invalida";
+    t.mock.timers.enable({ apis: ["Date"], now: new Date("2026-11-21T14:00:00-03:00") });
+    assert.equal(jaPassou(INICIO), false);
+    t.mock.timers.reset();
+  } finally {
+    if (anterior === undefined) delete process.env.NEXT_PUBLIC_DATA_TESTE;
+    else process.env.NEXT_PUBLIC_DATA_TESTE = anterior;
+  }
 });
