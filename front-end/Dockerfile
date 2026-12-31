@@ -57,6 +57,13 @@ USER node
 # e escutar so em localhost, e ai o Traefik nao alcanca.
 ENV PORT=3000
 ENV HOSTNAME=0.0.0.0
+
+# Repetido do builder: na revalidacao ISR (a cada 5 min) o servidor le
+# process.env.COMMIT de novo; sem isto aqui, <meta name="versao"> volta para
+# "desconhecida". Fica apos os COPY para nao invalidar o cache deles.
+ARG COMMIT
+ENV COMMIT=${COMMIT}
+
 EXPOSE 3000
 
 CMD ["node", "server.js"]
